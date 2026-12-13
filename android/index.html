@@ -38,7 +38,7 @@
     <div class="card">
       <h2>Après le téléchargement</h2>
       <ol>
-        <li>Ouvrez le fichier <strong>LOKASSA</strong> depuis la notification ou le dossier Téléchargements.</li>
+        <li>Ouvrez le fichier <strong>lokassa.apk</strong> (environ 100 Mo, de préférence en Wi-Fi) depuis la notification ou le dossier Téléchargements.</li>
         <li>Si Android le demande, touchez <strong>Paramètres</strong>, activez <strong>Autoriser cette source</strong>, puis revenez.</li>
         <li>Touchez <strong>Installer</strong>, puis <strong>Ouvrir</strong>.</li>
       </ol>
@@ -55,8 +55,8 @@
   <a class="btn alt android" href="../">Utiliser plutôt la version web</a>
 </main>
 <script>
-  // Lien du fichier APK : un seul endroit à changer à chaque nouvelle version (le code QR, lui, ne change jamais).
-  var APK_URL = 'https://expo.dev/artifacts/eas/SEnqGr6DdUegUcoxbIY4VeYZi9WPFfEw5bTOM0cok5k.apk';
+  // Lien fixe : pointe toujours vers le dernier APK publié (workflow .github/workflows/apk.yml).
+  var APK_URL = 'https://github.com/protrust-app/lokassa/releases/latest/download/lokassa.apk';
   // Lien de partage Google Drive accepté tel quel : il est converti en téléchargement direct.
   var m = APK_URL.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/);
   if (m) APK_URL = 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t';
