@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installer LOKASSA sur Android</title>
+<meta name="theme-color" content="#0A7A6E">
+<link rel="icon" href="../icon.png">
+<style>
+  :root { --lagoon:#0A7A6E; --night:#0B1F3A; --sub:#4A5666; --bg:#F4F6F8; --card:#FFFFFF; --line:#E3E6EA; }
+  @media (prefers-color-scheme: dark) { :root { --night:#F5F7FA; --sub:#A1A8B3; --bg:#000; --card:#1C1C1E; --line:#2C2C2E; --lagoon:#3CCFBC; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--night); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 32px 20px 48px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+  header img { width:52px; height:52px; border-radius:13px; }
+  h1 { font-size:28px; line-height:1.2; margin:0 0 8px; }
+  p { margin:0 0 16px; color:var(--sub); }
+  .btn { display:flex; align-items:center; justify-content:center; min-height:54px; border-radius:14px; background:var(--lagoon); color:#fff; font-weight:700; font-size:18px; text-decoration:none; padding:0 20px; }
+  .btn.alt { background:transparent; color:var(--lagoon); border:2px solid var(--lagoon); margin-top:12px; }
+  .card { background:var(--card); border-radius:16px; padding:18px 18px 6px; margin-top:24px; }
+  .card h2 { font-size:17px; margin:0 0 12px; }
+  ol { margin:0; padding-left:22px; } li { margin-bottom:12px; }
+  .note { font-size:14px; margin-top:20px; }
+  .ios { display:none; }
+  body.is-ios .android { display:none; } body.is-ios .ios { display:block; }
+  a:focus-visible { outline:3px solid var(--lagoon); outline-offset:3px; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="../icon.png" alt=""><strong style="font-size:22px">LOKASSA</strong></header>
+
+  <section class="android">
+    <h1>Installer l’application sur Android</h1>
+    <p>Gestion locative et paiement des loyers par Mobile Money. Gratuit, sans limite, jusqu’au 1er mars 2027.</p>
+    <a id="dl" class="btn" href="#">Télécharger l’application</a>
+    <div class="card">
+      <h2>Après le téléchargement</h2>
+      <ol>
+        <li>Ouvrez le fichier <strong>LOKASSA</strong> depuis la notification ou le dossier Téléchargements.</li>
+        <li>Si Android le demande, touchez <strong>Paramètres</strong>, activez <strong>Autoriser cette source</strong>, puis revenez.</li>
+        <li>Touchez <strong>Installer</strong>, puis <strong>Ouvrir</strong>.</li>
+      </ol>
+    </div>
+    <p class="note">Android affiche un avertissement pour toute application installée hors du Play Store : c’est normal. La version Play Store arrive bientôt.</p>
+  </section>
+
+  <section class="ios">
+    <h1>Sur iPhone, utilisez la version web</h1>
+    <p>Ouvrez-la dans Safari, touchez le bouton Partager puis « Sur l’écran d’accueil » : LOKASSA s’installe comme une application.</p>
+    <a class="btn" href="../">Ouvrir LOKASSA</a>
+  </section>
+
+  <a class="btn alt android" href="../">Utiliser plutôt la version web</a>
+</main>
+<script>
+  // Lien du fichier APK : un seul endroit à changer à chaque nouvelle version (le code QR, lui, ne change jamais).
+  var APK_URL = 'https://expo.dev/artifacts/eas/SEnqGr6DdUegUcoxbIY4VeYZi9WPFfEw5bTOM0cok5k.apk';
+  // Lien de partage Google Drive accepté tel quel : il est converti en téléchargement direct.
+  var m = APK_URL.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/);
+  if (m) APK_URL = 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t';
+  document.getElementById('dl').href = APK_URL;
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.body.className = 'is-ios';
+</script>
+</body>
+</html>
